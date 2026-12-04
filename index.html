@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Игровой автомат</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font: 20px Arial, sans-serif;
+      text-align: center;
+      padding: 30px 15px;
+      background: #171717;
+      color: white;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 14px 28px;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Игровой автомат</h1>
+  <p id="balance">Игровые очки: 100</p>
+  <p id="result">Нажми кнопку</p>
+  <button id="spin">Играть</button>
+
+  <script>
+    const telegram = window.Telegram.WebApp;
+    telegram.ready();
+    telegram.expand();
+
+    let balance = 100;
+    const symbols = ["🍒", "🍋", "⭐", "7️⃣"];
+
+    document.getElementById("spin").onclick = function () {
+      if (balance < 1) {
+        document.getElementById("result").textContent =
+          "Игровые очки закончились";
+        return;
+      }
+
+      balance--;
+
+      function randomSymbol() {
+        return symbols[Math.floor(Math.random() * symbols.length)];
+      }
+
+      const a = randomSymbol();
+      const b = randomSymbol();
+      const c = randomSymbol();
+
+      if (a === b && b === c) {
+        balance += 5;
+        document.getElementById("result").textContent =
+          `${a} ${b} ${c} — выигрыш: 5 игровых очков`;
+      } else {
+        document.getElementById("result").textContent =
+          `${a} ${b} ${c} — попробуй ещё раз`;
+      }
+
+      document.getElementById("balance").textContent =
+        `Игровые очки: ${balance}`;
+    };
+  </script>
+</body>
+</html>
